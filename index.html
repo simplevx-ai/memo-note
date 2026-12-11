@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko" class="fs-l">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f766e">
+  <title>영상·책 요약 노트</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="updater.js"></script>
+</head>
+<body>
+  <header class="top"><img src="icons/icon-192.png" alt=""><div><div class="title">영상·책 요약 노트</div><div class="sub">짧게 적고 · 버튼 하나로 요약 · 나중에 찾기</div></div></header>
+  <main id="view"><div class="card empty">불러오는 중…</div></main>
+  <nav class="tabbar">
+    <button data-tab="list"><span>📒</span>노트</button>
+    <button data-tab="new"><span>➕</span>새 노트</button>
+    <button data-tab="set"><span>⚙️</span>설정</button>
+  </nav>
+  <div id="modal"></div>
+  <div id="toast"></div>
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+  <script src="core.js"></script>
+  <script src="db.js"></script>
+  <script src="claude.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
