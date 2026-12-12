@@ -81,3 +81,56 @@ input.date { max-width: 14rem; }
 #toast { position: fixed; left: 50%; bottom: calc(6rem + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(20px); background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 12px; font-size: .95rem; opacity: 0; pointer-events: none; transition: .25s; max-width: 92vw; text-align: center; z-index: 40; }
 #toast.on { opacity: 1; transform: translateX(-50%); }
 #toast.bad { background: var(--red); }
+/* ───────── v1.2.0: 주소 붙여넣기 첫 화면 · 요약 읽기 · 보내기·저장 · 인쇄(PDF) ───────── */
+.center { text-align: center; }
+.b-web { background: #dcfce7; color: #15803d; }
+.startcard .fld.big { margin-bottom: 8px; }
+.startcard .lead { font-size: 1.15rem; color: var(--ink); }
+#startIn { font-size: 1.05rem; padding: .85rem .9rem; border-radius: 14px; background: #fff; border-width: 2px; min-height: 5.2rem; }
+.pastebar { margin-bottom: 8px; }
+.detect:empty { display: none; }
+.detect { margin: 4px 0 12px; padding: 10px 12px; border-radius: 12px; background: #f0fdfa; border: 1px solid #99f6e4; }
+.kind { font-size: .95rem; }
+.k-video { color: #b91c1c; } .k-web { color: #15803d; } .k-book { color: #1d4ed8; }
+.ytsmall { display: block; width: 100%; max-width: 320px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; margin-top: 8px; background: #dfe7e5; }
+.btn.go { font-size: 1.25rem; padding: 1.05rem; margin-bottom: 8px; }
+details.more { padding: 0; }
+details.more > summary { padding: 14px 16px; font-weight: 800; cursor: pointer; color: var(--teal); list-style: none; }
+details.more > summary::-webkit-details-marker { display: none; }
+details.more > summary::before { content: '▸ '; }
+details.more[open] > summary::before { content: '▾ '; }
+.morebody { padding: 0 16px 14px; }
+.howto h2 { font-size: 1rem; }
+.printdoc .docmeta { font-size: .85rem; color: var(--muted); }
+.printdoc .doctitle { font-size: 1.3rem; line-height: 1.35; margin: 6px 0 4px; color: var(--ink); }
+.printdoc .docsrc { font-size: .85rem; word-break: break-all; margin-bottom: 8px; }
+.printdoc .docsrc a { color: #1d4ed8; }
+.runbox { margin: 10px 0 4px; }
+.sumbar { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 10px; }
+.sumbar:empty { display: none; }
+.sumbar h2 { margin: 0; font-size: 1.05rem; color: var(--ai); }
+.btn.small-btn { padding: .45rem .7rem; font-size: .9rem; }
+.sumempty { padding: 14px 4px 4px; line-height: 1.8; }
+.sumedit { font-size: .95rem; margin-bottom: 6px; }
+#sumView { margin-top: 6px; font-size: 1.02rem; }
+.sharecard h2 { color: var(--teal); }
+.sharegrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sharegrid .btn { font-size: .95rem; padding: .8rem .4rem; }
+.sharegrid .wide { grid-column: 1 / -1; font-size: 1.1rem; padding: .95rem; }
+.tip { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: #fffbeb; color: #78350f; font-size: .88rem; line-height: 1.6; }
+code { font-family: Consolas, monospace; font-size: .9em; background: #f1f5f9; padding: 0 .25em; border-radius: 4px; }
+[hidden] { display: none !important; }
+@media print {
+  @page { size: A4; margin: 16mm 15mm; }
+  html.fs-m, html.fs-l, html.fs-xl { font-size: 11pt; }
+  body { background: #fff !important; padding: 0 !important; }
+  .top, .tabbar, #toast, #modal, .noprint { display: none !important; }
+  #view > :not(.printdoc) { display: none !important; }
+  main { max-width: none; padding: 0; margin: 0; }
+  .printdoc { box-shadow: none !important; border: 0 !important; padding: 0 !important; margin: 0 !important; border-radius: 0; }
+  .printdoc .doctitle { font-size: 18pt; margin-top: 2pt; }
+  .printdoc .docmeta, .printdoc .docsrc { font-size: 9.5pt; }
+  .printdoc .docsrc { padding-bottom: 8pt; border-bottom: 1px solid #cbd5e1; margin-bottom: 10pt; }
+  #sumView { font-size: 11pt; }
+  .badge { border: 1px solid currentColor; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
